@@ -9,7 +9,7 @@ export default function Navbar() {
 
                 <Link href="/login" className="navbar-brand">
                     <span className="navbar-icon">🐾</span>
-                    <span>PetCare</span>
+                    <span>CuidaPet</span>
                 </Link>
 
                 <nav className="navbar-links">
