@@ -10,6 +10,8 @@ const initialState = {
 }
 
 export default function LoginForm() {
+    //Recebe um server action e um estado e faz o controle de carregamento e todo o trâmite do processamento
+    //do server actions
     const [state, formAction, isPending] = useActionState(
         loginAction,
         initialState
