@@ -73,3 +73,10 @@ export async function cadastroAction(prevState, formData) {
         success: "Cadastro realizado! Verifique seu email para confirmar a conta."
     }
 }
+export async function logoutAction() {
+    const supabase = await createClient();
+
+    await supabase.auth.signOut();
+
+    redirect("/login");
+}
