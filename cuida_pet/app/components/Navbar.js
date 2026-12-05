@@ -17,7 +17,7 @@ export default async function Navbar() {
   return (
     <header className="navbar">
       <Link href={user ? "/dashboard" : "/login"} className="navbar-logo">
-        <span>🐾</span> PetCare
+        <span>🐾</span> CuidaPet
       </Link>
 
       <nav className="navbar-actions">
