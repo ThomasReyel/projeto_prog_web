@@ -1,26 +1,408 @@
-@import "tailwindcss";
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --primary: #A9D6F5;
+    --primary-dark: #70B8E8;
+    --primary-light: #EAF5FD;
+
+    --background: #F7FAFC;
+    --surface: #FFFFFF;
+
+    --text: #34495E;
+    --text-light: #7B8B9A;
+
+    --border: #E2EBF2;
+
+    --error: #D9534F;
+    --success: #27865B;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-content {
+    max-width: 1200px;
+    min-height: 72px;
+
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.navbar-icon {
+    font-size: 27px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navbar-links a:hover {
+    color: var(--primary-dark);
+}
+
+.navbar-register {
+    background: var(--primary-light);
+    color: #397DAF !important;
+
+    padding: 11px 18px;
+    border-radius: 10px;
+
+    transition: 0.2s;
+}
+
+.navbar-register:hover {
+    background: var(--primary);
+}
+
+/* =========================
+   PÁGINAS DE AUTENTICAÇÃO
+========================= */
+
+.auth-container {
+    flex: 1;
+
+    width: 100%;
+    padding: 50px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+
+    background: var(--surface);
+
+    padding: 38px;
+    border-radius: 20px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 8px 30px rgba(75, 125, 160, 0.07);
+}
+
+/* Identidade do sistema */
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 10px;
+
+    background: var(--primary-light);
+    border-radius: 18px;
+
+    font-size: 30px;
+}
+
+.auth-brand h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+    color: var(--text);
+}
+
+.auth-brand p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* Título do formulário */
+
+.auth-heading {
+    margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.auth-heading p {
+    color: var(--text-light);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 47px;
+
+    padding: 0 14px;
+
+    background: #FBFDFF;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text);
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #AAB7C2;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 0 3px rgba(169, 214, 245, 0.25);
+}
+
+/* Botão principal */
+
+.btn-primary {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 3px;
+
+    background: var(--primary-dark);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #59A7DC;
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Mensagens */
+
+.form-error,
+.form-success {
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.form-error {
+    color: var(--error);
+    background: #FFF0EF;
+}
+
+.form-success {
+    color: var(--success);
+    background: #EAF8F0;
+}
+
+/* Rodapé dos formulários */
+
+.form-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin-top: 3px;
+
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.form-footer a {
+    color: #4B9BD2;
+    font-weight: 700;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+.auth-back {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.auth-back a:hover {
+    color: var(--primary-dark);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    width: 100%;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    max-width: 1200px;
+
+    margin: 0 auto;
+    padding: 25px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+
+    text-align: center;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 16px;
+}
+
+.footer-brand span {
+    font-size: 19px;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.footer-copyright {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #AAB7C2;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 600px) {
+
+    .navbar-content {
+        padding: 0 16px;
+        min-height: 64px;
+    }
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .navbar-links {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .navbar-register {
+        padding: 9px 12px;
+    }
+
+    .auth-container {
+        padding: 30px 16px;
+    }
+
+    .auth-card {
+        padding: 27px 22px;
+    }
+
+    .auth-heading h2 {
+        font-size: 20px;
+    }
+
 }
