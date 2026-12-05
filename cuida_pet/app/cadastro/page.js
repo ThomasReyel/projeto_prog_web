@@ -1,5 +1,5 @@
 
-import CadastroForm from "@/components/CadastroForm"
+import CadastroForm from "../components/CadastroForm"
 
 export default function CadastroPage() {
     return (
@@ -10,7 +10,7 @@ export default function CadastroPage() {
                 <div className="auth-brand">
                     <span className="brand-icon">🐾</span>
 
-                    <h1>PetCare</h1>
+                    <h1>Cuida Pet</h1>
 
                     <p>
                         Cuide da saúde dos seus companheiros.

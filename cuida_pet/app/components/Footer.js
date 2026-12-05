@@ -1,5 +1,5 @@
-
-export default function Footer() {
+"use cache"
+export default async function Footer() {
     return (
         <footer className="footer">
 
