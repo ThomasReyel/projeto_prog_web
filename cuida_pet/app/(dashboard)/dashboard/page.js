@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createClient } from "../../lib/supabase/server";
-import { deleteAnimalAction } from "../actions/animals";
+import { createClient } from "../../../lib/supabase/server";
+import { deleteAnimalAction } from "../../actions/animals";
 
 function calcularIdade(dataNascimento) {
   if (!dataNascimento) return "Não informada";
