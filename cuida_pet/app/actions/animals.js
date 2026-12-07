@@ -21,15 +21,21 @@ export async function deleteAnimalAction(formData) {
   if (authError || !user) {
     redirect("/login");
   }
+  console.log("ID recebido:", id);
+  console.log("ID do usuário:", user.id);
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("pets")
     .delete()
     .eq("id", id)
-    .eq("user_id", user.id);
+    .eq("dono_id", user.id)
+    .select();
 
+  console.log("Resultado:", data);
+  console.log("Erro:", error);
   if (error) {
-    throw new Error("Não foi possível excluir o animal.");
+    console.error("Erro ao excluir animal:", error);
+    throw new Error(error.message);
   }
 
   revalidatePath("/dashboard");

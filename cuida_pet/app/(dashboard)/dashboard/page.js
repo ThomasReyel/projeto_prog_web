@@ -140,7 +140,7 @@ export default async function DashboardPage() {
                     <td>
                       <div className="animal-actions">
                         <Link
-                          href={`/animais/${animal.id}/editar`}
+                          href={`/pet/${animal.id}/editar`}
                           className="animal-edit-button"
                         >
                           Alterar
