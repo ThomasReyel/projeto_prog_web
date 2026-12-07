@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import AnimalForm from './components/AnimalForm'
 
+
 async function CadastroConteudo() {
   // Aguarda uma requisição real.
   // Esta chamada precisa ficar dentro do Suspense.

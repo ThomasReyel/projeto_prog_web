@@ -125,3 +125,104 @@ export async function atualizarPetCampo(formData) {
     error: null,
   }
 }
+
+export async function adicionarVacina(petId, vacinaId) {
+  const supabase = await createClient()
+
+  const { data: { user }, error: authError,} = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    return { error: 'Você precisa estar autenticado.' }
+  }
+
+  // Verifica se o pet pertence ao usuário.
+  const { data: pet, error: petError } = await supabase
+    .from('pets')
+    .select('id, tipo')
+    .eq('id', petId)
+    .eq('dono_id', user.id)
+    .maybeSingle()
+
+  if (petError || !pet) {
+    return { error: 'Pet não encontrado.' }
+  }
+
+  // Verifica se a vacina existe e é compatível com o pet.
+  const { data: vacina, error: vacinaError } = await supabase
+    .from('vacinas')
+    .select('id')
+    .eq('id', vacinaId)
+    .eq('ativa', true)
+    .in('especie_alvo', [pet.tipo, 'ambos'])
+    .maybeSingle()
+
+  if (vacinaError || !vacina) {
+    return { error: 'Vacina não encontrada ou incompatível com o pet.' }
+  }
+
+  // Obtém a data atual no fuso horário brasileiro.
+  const hoje = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo',
+  }).format(new Date())
+
+  // Registra a aplicação.
+  const { error } = await supabase
+    .from('pet_vacinas')
+    .insert({
+      pet_id: petId,
+      vacina_id: vacinaId,
+      data: hoje,
+      dose: 'Dose registrada',
+    })
+
+  if (error) {
+    console.error('Erro ao adicionar vacina:', error)
+    return { error: 'Não foi possível registrar a vacina.' }
+  }
+
+  revalidatePath(`/pet/${petId}`)
+
+  return { error: null }
+}
+
+export async function removerVacina(registroId, petId) {
+  const supabase = await createClient()
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    return { error: 'Você precisa estar autenticado.' }
+  }
+
+  // Verifica se o pet pertence ao usuário.
+  const { data: pet, error: petError } = await supabase
+    .from('pets')
+    .select('id')
+    .eq('id', petId)
+    .eq('dono_id', user.id)
+    .maybeSingle()
+
+  if (petError || !pet) {
+    return { error: 'Pet não encontrado.' }
+  }
+
+  // Remove somente o registro pertencente ao pet.
+  const { error } = await supabase
+    .from('pet_vacinas')
+    .delete()
+    .eq('id', registroId)
+    .eq('pet_id', petId)
+
+  if (error) {
+    console.error('Erro ao remover vacina:', error)
+    return { error: 'Não foi possível remover o registro.' }
+  }
+
+  revalidatePath(`/pet/${petId}`)
+
+  return { error: null }
+}
+
