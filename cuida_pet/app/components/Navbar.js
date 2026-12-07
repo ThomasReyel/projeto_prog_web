@@ -26,11 +26,7 @@ export default async function Navbar() {
             <span className="navbar-greeting">
               Olá, <strong>{nome}</strong>!
             </span>
-
-            <Link href="/animais/novo" className="navbar-button">
-              + Cadastrar animal
-            </Link>
-
+            
             <form action={logoutAction}>
               <button type="submit" className="navbar-logout">
                 Sair da conta
