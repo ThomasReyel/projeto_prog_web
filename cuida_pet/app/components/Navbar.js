@@ -16,12 +16,11 @@ export default async function Navbar() {
 
   return (
     <header className="navbar">
-      <Link href={user ? "/dashboard" : "/login"} className="navbar-logo">
+      <Link href={"/dashboard"} className="navbar-logo">
         <span>🐾</span> CuidaPet
       </Link>
 
       <nav className="navbar-actions">
-        {user ? (
           <>
             <span className="navbar-greeting">
               Olá, <strong>{nome}</strong>!
@@ -33,17 +32,6 @@ export default async function Navbar() {
               </button>
             </form>
           </>
-        ) : (
-          <>
-            <Link href="/login" className="navbar-link">
-              Entrar
-            </Link>
-
-            <Link href="/cadastro" className="navbar-button">
-              Criar conta
-            </Link>
-          </>
-        )}
       </nav>
     </header>
   );

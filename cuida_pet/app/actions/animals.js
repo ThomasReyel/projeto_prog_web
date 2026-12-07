@@ -22,14 +22,33 @@ export async function deleteAnimalAction(formData) {
     redirect("/login");
   }
 
-  const { error } = await supabase
+  console.log("Pet recebido:", id);
+  console.log("Usuário autenticado:", user.id);
+
+  const { data, error } = await supabase
     .from("pets")
     .delete()
     .eq("id", id)
-    .eq("user_id", user.id);
+    .eq("dono_id", user.id)
+    .select();
 
   if (error) {
-    throw new Error("Não foi possível excluir o animal.");
+    console.error("Erro Supabase:", {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
+
+    throw new Error(`Erro ao excluir: ${error.message}`);
+  }
+
+  if (!data || data.length === 0) {
+    console.error("Nenhum registro foi excluído.");
+
+    throw new Error(
+      "Animal não encontrado ou você não possui permissão para excluí-lo."
+    );
   }
 
   revalidatePath("/dashboard");
