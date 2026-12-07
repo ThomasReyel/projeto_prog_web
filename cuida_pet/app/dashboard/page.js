@@ -65,7 +65,7 @@ export default async function DashboardPage() {
   const { data: animais, error } = await supabase
     .from("pets")
     .select("id, nome, tipo, raca, data_nascimento")
-    .eq("user_id", user.id)
+    .eq("dono_id", user.id)
     .order("nome", { ascending: true });
 
   if (error) {
@@ -85,7 +85,7 @@ export default async function DashboardPage() {
             </p>
           </div>
 
-          <Link href="/animais/novo" className="dashboard-add-button">
+          <Link href="/pet/novo" className="dashboard-add-button">
             + Novo animal
           </Link>
         </div>
@@ -105,9 +105,6 @@ export default async function DashboardPage() {
               seu primeiro companheiro?
             </p>
 
-            <Link href="/animais/novo" className="dashboard-add-button">
-              Cadastrar meu primeiro animal
-            </Link>
           </div>
         ) : (
           <div className="animals-table-wrapper">
@@ -127,7 +124,7 @@ export default async function DashboardPage() {
                   <tr key={animal.id}>
                     <td>
                       <Link
-                        href={`/animais/${animal.id}`}
+                        href={`/pet/${animal.id}`}
                         className="animal-name-link"
                       >
                         {animal.nome}
