@@ -10,7 +10,7 @@ export default function CadastroPage() {
                 <div className="auth-brand">
                     <span className="brand-icon">🐾</span>
 
-                    <h1>Cuida Pet</h1>
+                    <h1>CuidaPet</h1>
 
                     <p>
                         Cuide da saúde dos seus companheiros.

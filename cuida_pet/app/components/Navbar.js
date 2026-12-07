@@ -1,32 +1,50 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { logoutAction } from "@/app/actions/auth";
 
-import Link from "next/link"
+export default async function Navbar() {
+  const supabase = await createClient();
 
-export default function Navbar() {
-    return (
-        <header className="navbar">
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-            <div className="navbar-content">
+  const nome =
+    user?.user_metadata?.nome ||
+    user?.email?.split("@")[0] ||
+    "Usuário";
 
-                <Link href="/login" className="navbar-brand">
-                    <span className="navbar-icon">🐾</span>
-                    <span>CuidaPet</span>
-                </Link>
+  return (
+    <header className="navbar">
+      <Link href={user ? "/dashboard" : "/login"} className="navbar-logo">
+        <span>🐾</span> CuidaPet
+      </Link>
 
-                <nav className="navbar-links">
-                    <Link href="/login">
-                        Entrar
-                    </Link>
+      <nav className="navbar-actions">
+        {user ? (
+          <>
+            <span className="navbar-greeting">
+              Olá, <strong>{nome}</strong>!
+            </span>
+            
+            <form action={logoutAction}>
+              <button type="submit" className="navbar-logout">
+                Sair da conta
+              </button>
+            </form>
+          </>
+        ) : (
+          <>
+            <Link href="/login" className="navbar-link">
+              Entrar
+            </Link>
 
-                    <Link
-                        href="/cadastro"
-                        className="navbar-register"
-                    >
-                        Criar conta
-                    </Link>
-                </nav>
-
-            </div>
-
-        </header>
-    )
+            <Link href="/cadastro" className="navbar-button">
+              Criar conta
+            </Link>
+          </>
+        )}
+      </nav>
+    </header>
+  );
 }

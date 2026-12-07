@@ -1,27 +1,20 @@
 "use cache"
+import Link from "next/link";
+
 export default async function Footer() {
-    return (
-        <footer className="footer">
+  return (
+    <footer className="footer">
+      <Link href="/dashboard" className="footer-logo">
+        🐾 CuidaPet
+      </Link>
 
-            <div className="footer-content">
+      <p>
+        Cuidando de quem faz parte da sua família.
+      </p>
 
-                <div className="footer-brand">
-                    <span>🐾</span>
-                    <strong>CuidaPet</strong>
-                </div>
-
-                <p>
-                    Organizando os cuidados e a vacinação
-                    dos seus melhores amigos.
-                </p>
-
-                <span className="footer-copyright">
-                    © {new Date().getFullYear()} CuidaPet.
-                    Todos os direitos reservados.
-                </span>
-
-            </div>
-
-        </footer>
-    )
+      <span>
+        © 2026 CuidaPet. Todos os direitos reservados.
+      </span>
+    </footer>
+  );
 }

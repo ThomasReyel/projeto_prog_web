@@ -12,7 +12,7 @@ export default function LoginPage() {
                 <div className="auth-brand">
                     <span className="brand-icon">🐾</span>
 
-                    <h1>Cuida Pet</h1>
+                    <h1>CuidaPet</h1>
 
                     <p>
                         Cuidando de quem faz parte da sua família.
