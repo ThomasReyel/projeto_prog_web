@@ -1,7 +1,9 @@
+import { Suspense } from 'react'
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "../../../lib/supabase/server";
 import { deleteAnimalAction } from "../../actions/animals";
+import { connection } from "next/server";
 
 function calcularIdade(dataNascimento) {
   if (!dataNascimento) return "Não informada";
@@ -51,7 +53,10 @@ function formatarTipo(tipo) {
   return tipos[tipo?.toLowerCase()] || tipo || "Não informado";
 }
 
-export default async function DashboardPage() {
+async function DashboardConteudo() {
+
+  await connection();
+
   const supabase = await createClient();
 
   const {
@@ -73,6 +78,7 @@ export default async function DashboardPage() {
   }
 
   const listaAnimais = animais || [];
+
 
   return (
     <main className="dashboard-container">
@@ -139,12 +145,6 @@ export default async function DashboardPage() {
 
                     <td>
                       <div className="animal-actions">
-                        <Link
-                          href={`/pet/${animal.id}/editar`}
-                          className="animal-edit-button"
-                        >
-                          Alterar
-                        </Link>
 
                         <form action={deleteAnimalAction}>
                           <input
@@ -170,5 +170,14 @@ export default async function DashboardPage() {
         )}
       </section>
     </main>
+  )
+}
+
+export default function DashboardPage() {
+
+  return (
+    <Suspense fallback={<p>Carregando página...</p>}>
+    <DashboardConteudo />
+    </Suspense>    
   );
 }

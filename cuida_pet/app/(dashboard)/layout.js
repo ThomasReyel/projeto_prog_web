@@ -1,14 +1,18 @@
+import { Suspense } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { connection } from "next/server";
 
-export default async function DashboardLayout({ children }) {
-  await connection();
-
+export default function DashboardLayout({ children }) {
   return (
     <>
-      <Navbar />
-      {children}
+      <Suspense fallback={<header className="navbar">Carregando...</header>}>
+        <Navbar />
+      </Suspense>
+
+      <Suspense fallback={<p>Carregando página...</p>}>
+        {children}
+      </Suspense>
+
       <Footer />
     </>
   );
