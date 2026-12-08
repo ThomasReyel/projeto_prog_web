@@ -1,5 +1,5 @@
 
-import CadastroForm from "../components/CadastroForm"
+import CadastroForm from "../../components/CadastroForm"
 
 export default function CadastroPage() {
     return (
